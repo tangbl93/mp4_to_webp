@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MP4 → 动画 WebP 转码工具</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>🎬 MP4 → 动画 WebP</h1>
+  <div id="ffmpegStatus" class="ff-status">检查 ffmpeg 中…</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1 · 输入</h2>
+    <div class="row">
+      <button id="pickFolder">选择目录</button>
+      <button id="pickFile">选择单个文件</button>
+      <input id="pathInput" type="text" placeholder="或手动粘贴目录/文件路径" />
+      <button id="scanBtn" class="ghost">扫描</button>
+    </div>
+    <div id="fileList" class="file-list"><div class="muted">尚未选择</div></div>
+    <div class="row sub">
+      <label class="chk"><input type="checkbox" id="selectAll" checked /> 全选</label>
+      <span id="fileCount" class="muted"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2 · 参数</h2>
+    <div class="grid">
+      <label>质量（压缩率 q:v · 0-100，越大越清晰）
+        <input id="quality" type="range" min="0" max="100" value="80" />
+        <span id="qualityVal" class="val">80</span>
+      </label>
+      <label>分辨率
+        <select id="resolution">
+          <option value="original">原始（不缩放）</option>
+          <option value="480" selected>480P</option>
+          <option value="360">360P</option>
+          <option value="720">720P</option>
+          <option value="1080">1080P</option>
+        </select>
+      </label>
+      <label>裁剪时长（秒，空或 0 = 不裁）
+        <input id="trimSec" type="number" min="0" step="0.1" placeholder="不裁" />
+      </label>
+      <label>帧率
+        <input id="fps" type="number" min="1" max="60" value="30" />
+      </label>
+      <label class="full">输出目录（留空 = &lt;输入目录&gt;/output）
+        <input id="outputDir" type="text" placeholder="<输入目录>/output" />
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3 · 执行</h2>
+    <div class="row">
+      <button id="startBtn" class="primary">开始转码</button>
+      <button id="cancelBtn" class="danger" disabled>取消</button>
+      <span id="overall" class="overall"></span>
+    </div>
+    <div id="progressArea" class="progress-area"></div>
+    <pre id="log" class="log"></pre>
+  </section>
+</main>
+
+<footer>
+  <small>浏览器界面 · 本地运行 · 内置 ffmpeg · 仅 127.0.0.1</small>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
